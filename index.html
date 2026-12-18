@@ -497,7 +497,8 @@ footer{font-family:var(--mono)!important;font-weight:700;font-size:clamp(12px,1.
   .escena{position:relative;top:0;transform:translateX(-50%);width:min(213vw,177.78svh)}
 }
 .escena .offline{display:none!important}
-.escena .screen:has(iframe),.escena .screen:has(video:not([hidden])){background:#000!important}
+.escena .screen{background:#000!important}
+.escena .screen iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;aspect-ratio:auto!important;border:0}
 </style>
 </head>
 <body>
@@ -672,26 +673,18 @@ async function cargarGrilla() {
 }
 
 if (!SERVIDOR) {
-  // Modo actual: Livepush desde OBS.
-  // Livepush avisa si hay señal; sin señal se ve la estática de la tele (la imagen),
-  // con señal aparece el reproductor en el vidrio.
+  // Modo actual: Livepush desde OBS. El reproductor queda siempre dentro de la tele.
+  const f = document.createElement("iframe");
+  f.src = LIVEPUSH; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+  $("screen").append(f);
   const ESTADO_LP = "https://state.livepush.io/v1/playback/" + LIVEPUSH.split("/").pop();
-  let f = null;
-  const ponerLP = vivo => {
-    if (vivo === enVivo) return;
-    enVivo = vivo;
-    $("estado").textContent = vivo ? "▶ SEÑAL EN VIVO" : "■ FUERA DEL AIRE";
-    $("estado").classList.toggle("vivo", vivo);
-    if (vivo && !f) {
-      f = document.createElement("iframe");
-      f.src = LIVEPUSH; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
-      $("screen").append(f);
-    }
-    if (!vivo && f) { f.remove(); f = null; }
-  };
   const revisarLP = async () => {
-    try { const d = await (await fetch(ESTADO_LP, { cache: "no-store" })).json(); ponerLP(!!(d.isLive || d.active || (typeof d.hls_url === "string" && d.hls_url.startsWith("http")))); }
-    catch { ponerLP(true); }   // si no se puede consultar, se muestra el reproductor igual
+    try {
+      const d = await (await fetch(ESTADO_LP, { cache: "no-store" })).json();
+      const vivo = !!(d.isLive || d.active || (typeof d.hls_url === "string" && d.hls_url.startsWith("http")));
+      $("estado").textContent = vivo ? "▶ SEÑAL EN VIVO" : "■ FUERA DEL AIRE";
+      $("estado").classList.toggle("vivo", vivo);
+    } catch {}
   };
   revisarLP(); setInterval(revisarLP, 30000);
 } else {
