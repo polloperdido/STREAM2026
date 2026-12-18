@@ -690,7 +690,7 @@ if (!SERVIDOR) {
     if (!vivo && f) { f.remove(); f = null; }
   };
   const revisarLP = async () => {
-    try { const d = await (await fetch(ESTADO_LP, { cache: "no-store" })).json(); ponerLP(!!(d.isLive || d.active)); }
+    try { const d = await (await fetch(ESTADO_LP, { cache: "no-store" })).json(); ponerLP(!!(d.isLive || d.active || (typeof d.hls_url === "string" && d.hls_url.startsWith("http")))); }
     catch { ponerLP(true); }   // si no se puede consultar, se muestra el reproductor igual
   };
   revisarLP(); setInterval(revisarLP, 30000);
