@@ -67,18 +67,9 @@ footer{border-top:1px solid #111;padding:24px 20px;text-align:center;font-size:9
   <div class="ahora" id="ahora"></div>
 </section>
 
-<section class="grilla">
-  <div class="grilla-header" id="grilla-header">GRILLA · HOY · 17:00 — 00:00</div>
-  <div id="grilla">
-    <!-- Grilla de respaldo: se muestra si todavía no hay grilla.json en el servidor -->
-    <div class="prog"><div class="prog-time">17:00</div><div class="prog-line" style="background:#FF0080"></div><div><div class="prog-title">El Hilo de Ariadna</div><div class="prog-desc">Charla que arranca de una pregunta absurda y fluye sin mapa ni destino.</div><div class="prog-dur">60MIN · FORMATOS DISRUPTIVOS</div></div></div>
-    <div class="prog"><div class="prog-time">18:00</div><div class="prog-line" style="background:#39FF14"></div><div><div class="prog-title">El Oficio</div><div class="prog-desc">Manos trabajando. Sin música, sin narración, sin corte. Alfarería.</div><div class="prog-dur">90MIN · SLOW TV</div></div></div>
-    <div class="prog"><div class="prog-time">19:30</div><div class="prog-line" style="background:#CC55FF"></div><div><div class="prog-title">Bumpers</div><div class="prog-desc">El Caracol · ASMR Culposo · Recordatorio Físico · Ruido de Cuna.</div><div class="prog-dur">30MIN · SEPARADORES</div></div></div>
-    <div class="prog"><div class="prog-time">20:00</div><div class="prog-line" style="background:#E8FF00"></div><div><div class="prog-title">Carta Blanca · DJ Set del Ojo</div><div class="prog-desc">Un músico + un VJ toman el control total del canal. Sin briefing, sin límites.</div><div class="prog-dur">60MIN · LA TRIBU</div></div></div>
-    <div class="prog"><div class="prog-time">21:00</div><div class="prog-line" style="background:#E8FF00"></div><div><div class="prog-title">El Cadáver Exquisito Audiovisual</div><div class="prog-desc">Cortometraje en cadena. Cada artista hace 1 minuto sin ver lo anterior.</div><div class="prog-dur">90MIN · LA TRIBU</div></div></div>
-    <div class="prog"><div class="prog-time">22:30</div><div class="prog-line" style="background:#00FFEE"></div><div><div class="prog-title">Teletienda del Apocalipsis</div><div class="prog-desc">Infomerciales perfectamente producidos vendiendo conceptos abstractos.</div><div class="prog-dur">60MIN · TV PIRATA</div></div></div>
-    <div class="prog"><div class="prog-time">23:30</div><div class="prog-line" style="background:#FF0080"></div><div><div class="prog-title">Zapping del Multiverso</div><div class="prog-desc">Fragmentos de 30seg de canales de realidades paralelas.</div><div class="prog-dur">30MIN · FORMATOS DISRUPTIVOS</div></div></div>
-  </div>
+<section class="grilla" id="seccion-grilla" hidden>
+  <div class="grilla-header" id="grilla-header">GRILLA · HOY</div>
+  <div id="grilla"></div>
 </section>
 
 <section class="manifiesto">
@@ -151,7 +142,8 @@ function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.c
 async function cargarGrilla() {
   let g;
   try { g = await (await fetch(SERVIDOR + "/grilla.json", { cache: "no-store" })).json(); }
-  catch { return; }   // sin grilla.json queda la grilla de respaldo
+  catch { return; }   // sin grilla.json no se muestra la grilla
+  $("seccion-grilla").hidden = false;
   $("grilla-header").textContent = `GRILLA · HOY · ${g.inicio} — ${g.fin}`;
   $("horario").textContent = `HOY DE ${g.inicio} A ${g.fin}`;
   const ini = aMin(g.inicio), rel = m => (m - ini + 1440) % 1440, a = rel(ahoraBA());
