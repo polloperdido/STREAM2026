@@ -4,85 +4,139 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UNTOQUETV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Rubik+Mono+One&family=Bebas+Neue&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
+:root{--papel:#EFEBE2;--papel2:#E4DED1;--negro:#0E0E0E;--rojo:#D7263D;--rosa:#FF2E88;--amarillo:#F6E31B;--cian:#2EC4D6;--cinta:rgba(222,205,160,.82)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:'Courier New',monospace;overflow-x:hidden}
-.emergency{background:#FF0080;color:#fff;font-size:11px;letter-spacing:5px;padding:5px 0;white-space:nowrap;overflow:hidden}
-.emergency-inner{display:inline-block;animation:marquee 20s linear infinite;padding-left:100%}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;border-bottom:3px solid #FF0080}
-.glitch{font-family:Impact,sans-serif;font-size:clamp(60px,14vw,170px);letter-spacing:8px;color:#fff;position:relative;display:inline-block}
-.year{font-family:Impact,sans-serif;font-size:clamp(50px,12vw,140px);color:#E8FF00;letter-spacing:15px;text-shadow:3px 3px 0 #FF6200,-3px -3px 0 #FF0080}
-.sin-nombre{display:inline-block;border:2px solid #E8FF00;color:#E8FF00;font-size:clamp(12px,3vw,22px);letter-spacing:8px;padding:8px 20px;margin:16px 0}
-.tv{margin:24px auto;width:min(600px,100%);border:1px solid #333}
-.tv-head{background:#333;color:#aaa;font-size:10px;letter-spacing:5px;padding:4px 12px;text-align:left}
-.tv-head.vivo{background:#FF0080;color:#fff}
-.screen{position:relative;background:#0a0a0a;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #222}
+body{background:var(--negro);color:var(--negro);font-family:'Special Elite','Courier New',monospace;overflow-x:hidden;
+  background-image:
+   radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:6px 6px,400px 400px}
+/* Pintadas de aerosol */
+.spray{position:absolute;border-radius:50%;filter:blur(18px);opacity:.75;pointer-events:none;z-index:0}
+.cinta-adh{position:absolute;width:90px;height:28px;background:var(--cinta);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:3}
+.cinta-adh::before,.cinta-adh::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:inherit;
+  clip-path:polygon(0 0,100% 10%,0 25%,100% 40%,0 55%,100% 70%,0 85%,100% 100%)}
+.cinta-adh::before{left:-5px}.cinta-adh::after{right:-5px;transform:scaleX(-1)}
+.rasgado{clip-path:polygon(0 4%,4% 0,9% 3%,15% 0,22% 4%,30% 1%,37% 4%,45% 0,52% 3%,60% 1%,68% 4%,76% 0,83% 3%,91% 0,96% 4%,100% 1%,100% 96%,95% 100%,89% 97%,81% 100%,74% 96%,66% 99%,58% 96%,50% 100%,42% 97%,34% 100%,27% 96%,19% 99%,11% 96%,5% 100%,0 97%)}
+header{position:relative;text-align:center;padding:60px 20px 20px;z-index:1}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+/* Logo tipo nota de rescate */
+.logo{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;position:relative;z-index:2}
+.logo span{display:inline-block;padding:4px 10px;line-height:1;font-size:clamp(44px,9vw,118px);box-shadow:2px 3px 0 rgba(0,0,0,.45)}
+.l1{font-family:'Anton';background:var(--papel);transform:rotate(-4deg)}
+.l2{font-family:'Bebas Neue';background:#fff;transform:rotate(3deg)}
+.l3{font-family:'Rubik Mono One';background:var(--negro);color:var(--papel);transform:rotate(-2deg);font-size:clamp(36px,7.5vw,100px)!important}
+.l4{font-family:'Special Elite';background:var(--papel2);transform:rotate(5deg)}
+.l5{font-family:'Anton';background:var(--amarillo);transform:rotate(-3deg)}
+.l6{font-family:'Bebas Neue';background:#fff;transform:rotate(2deg)}
+.l7{font-family:'Rubik Mono One';background:var(--rosa);color:#fff;transform:rotate(-5deg);font-size:clamp(36px,7.5vw,100px)!important}
+.l8{font-family:'Anton';background:var(--papel);transform:rotate(4deg)}
+.etiqueta-papel{display:inline-block;background:var(--papel);padding:6px 14px;font-size:14px;letter-spacing:1px;transform:rotate(-1.5deg);margin-top:18px;position:relative;z-index:2}
+/* Tira de texto mecanografiado */
+.tira{position:relative;z-index:2;background:var(--papel);overflow:hidden;white-space:nowrap;padding:10px 0;margin:26px -10px 0;transform:rotate(-1deg);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.tira+.tira{transform:rotate(.8deg);margin-top:8px;background:var(--papel2)}
+.tira-inner{display:inline-block;animation:marquee 32s linear infinite;font-size:17px;letter-spacing:1px}
+.tira+.tira .tira-inner{animation-duration:40s;animation-direction:reverse}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* TV como foto pegada */
+main{position:relative;z-index:1;padding:40px 20px 0}
+.foto{position:relative;width:min(820px,100%);margin:0 auto;background:#f6f4ee;padding:18px 18px 60px;transform:rotate(-1.2deg);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border:3px solid var(--negro)}
 .screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.offline{display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0a0a0a 0 2px,#141414 2px 4px)}
-.offline b{font-family:Impact,sans-serif;font-size:clamp(24px,6vw,40px);letter-spacing:6px;color:#fff}
-.offline-text{font-size:11px;letter-spacing:5px;color:rgba(255,255,255,0.4);display:block;margin-top:8px}
-.horario-text{font-size:11px;letter-spacing:3px;color:#E8FF00;margin-top:6px;display:block;animation:blink 1s step-end infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.tv-bar{display:flex;height:6px;width:100%}
-.tv-bar span{flex:1}
-.ahora{font-size:11px;letter-spacing:3px;color:#00FFEE;margin-top:10px;min-height:14px}
-.grilla{max-width:700px;margin:0 auto;padding:40px 20px}
-.grilla-header{font-size:10px;letter-spacing:8px;color:#FF0080;margin-bottom:20px;border-bottom:1px solid #FF0080;padding-bottom:8px}
-.prog{display:grid;grid-template-columns:80px 8px 1fr;gap:0 12px;align-items:start;padding:12px 0;border-bottom:1px solid #111}
-.prog.actual .prog-title{color:#E8FF00}
-.prog.actual .prog-time{color:#E8FF00}
-.prog-time{font-size:12px;color:#666;letter-spacing:2px}
-.prog-line{width:2px;min-height:40px;margin-top:4px}
-.prog-title{font-size:14px;letter-spacing:2px;color:#fff;font-weight:bold;text-transform:uppercase;margin-bottom:4px}
-.prog-desc{font-size:10px;color:#444;letter-spacing:1px;line-height:1.6}
-.prog-dur{font-size:9px;color:#333;margin-top:4px;letter-spacing:2px}
-.manifiesto{max-width:700px;margin:0 auto;padding:40px 20px;border-top:1px solid #111}
-.manifiesto-header{font-size:10px;letter-spacing:8px;color:#E8FF00;margin-bottom:20px}
-.principio{margin-bottom:20px;padding-left:16px;border-left:2px solid #E8FF00}
-.principio-key{font-size:13px;letter-spacing:4px;color:#E8FF00;margin-bottom:4px}
-.principio-val{font-size:11px;color:#555;letter-spacing:1px;line-height:1.7}
-footer{border-top:1px solid #111;padding:24px 20px;text-align:center;font-size:9px;letter-spacing:5px;color:#222}
+.screen video{filter:grayscale(1) contrast(1.25)}
+.offline{display:none;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;background:#1a1a1a;
+  background-image:radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.5px);background-size:5px 5px}
+.offline b{font-family:'Permanent Marker',cursive;font-size:clamp(36px,7vw,76px);color:#fff;transform:rotate(-3deg)}
+.offline-text{font-size:16px;color:#ddd;margin-top:8px;background:#000;padding:2px 10px}
+.horario-text{font-size:16px;color:var(--amarillo);margin-top:6px}
+.foto-pie{position:absolute;left:18px;right:18px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.botones{display:flex;gap:8px}
+.botones span{border:2px solid var(--negro);padding:3px 10px;font-family:'Bebas Neue';font-size:20px;letter-spacing:1px;background:#fff}
+#estado{font-family:'Permanent Marker',cursive;font-size:clamp(20px,3vw,30px);color:#777;transform:rotate(-4deg);padding:2px 12px;border:3px solid currentColor}
+#estado.vivo{color:var(--rojo)}
+.ahora{text-align:center;margin-top:26px;min-height:26px}
+.ahora:not(:empty){display:block;width:fit-content;margin:26px auto 0;background:var(--amarillo);padding:4px 12px;transform:rotate(1deg);font-size:16px}
+/* Grilla (solo con datos reales) */
+.grilla{position:relative;z-index:1;max-width:760px;margin:40px auto 0;padding:26px 24px;background:var(--papel);transform:rotate(.5deg)}
+.grilla-header{font-family:'Rubik Mono One';font-size:16px;letter-spacing:2px;border-bottom:3px solid var(--negro);padding-bottom:6px;margin-bottom:8px}
+.prog{display:grid;grid-template-columns:70px 6px 1fr;gap:0 12px;padding:10px 0;border-bottom:1px dashed #999}
+.prog-time{font-family:'Bebas Neue';font-size:22px}
+.prog-line{width:5px}
+.prog-title{font-family:'Anton';font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.prog-desc{font-size:13px;color:#444}.prog-dur{font-size:12px;color:#777}
+.prog.actual{background:linear-gradient(transparent 55%,rgba(246,227,27,.8) 55%)}
+/* Manifiesto */
+.manifiesto{position:relative;z-index:1;max-width:1000px;margin:60px auto 0;padding:0 20px 30px}
+.manifiesto-header{font-family:'Permanent Marker',cursive;color:#fff;font-size:34px;text-align:center;transform:rotate(-2deg);margin-bottom:24px}
+.principios{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:820px){.principios{grid-template-columns:repeat(2,1fr)}}
+.principio{position:relative;background:var(--papel);padding:30px 16px 22px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.principio:nth-child(1){transform:rotate(-3deg)}.principio:nth-child(2){transform:rotate(2deg);background:var(--papel2)}
+.principio:nth-child(3){transform:rotate(-1deg);background:#fff}.principio:nth-child(4){transform:rotate(3deg)}
+.principio-key{font-family:'Anton';font-size:clamp(28px,3.6vw,42px);line-height:1;text-transform:uppercase}
+.principio:nth-child(2) .principio-key{font-family:'Rubik Mono One';font-size:clamp(20px,2.6vw,30px)}
+.principio:nth-child(3) .principio-key{font-family:'Special Elite'}
+.principio:nth-child(4) .principio-key{font-family:'Permanent Marker',cursive}
+.principio-val{font-size:13px;margin-top:10px;line-height:1.5}
+footer{position:relative;z-index:1;text-align:center;color:#888;font-size:14px;letter-spacing:3px;padding:40px 20px}
 </style>
 </head>
 <body>
-<div class="emergency"><div class="emergency-inner">⚡ SEÑAL DE EMERGENCIA · TRANSMITIENDO DESDE EL MARGEN · UNTOQUETV · SIN GUIÓN · SIN HORARIO · SIN MIEDO · BUENOS AIRES · MMXXVI · SEÑAL ILEGAL ·</div></div>
+<div class="spray" style="width:260px;height:260px;background:var(--amarillo);top:40px;left:8%"></div>
+<div class="spray" style="width:220px;height:220px;background:var(--rosa);top:120px;right:8%"></div>
+<div class="spray" style="width:200px;height:200px;background:var(--cian);top:720px;left:4%;opacity:.45"></div>
 
-<section class="hero">
-  <div class="glitch">UNTOQUE</div>
-  <div class="year">TV</div>
-  <div class="sin-nombre">( P R O V I S O R I O )</div>
-  <div class="tv">
-    <div class="tv-head" id="estado">■ FUERA DEL AIRE</div>
+<header>
+  <div class="logo" aria-label="UNTOQUETV">
+    <span class="l1">U</span><span class="l2">N</span><span class="l3">T</span><span class="l4">O</span><span class="l5">Q</span><span class="l6">U</span><span class="l7">E</span><span class="l8">TV</span>
+  </div>
+  <div><span class="etiqueta-papel">CANAL DE TV PIRATA · BUENOS AIRES · EL ACCIDENTE ES EL FORMATO</span></div>
+</header>
+
+<div class="tira"><div class="tira-inner">★ TRANSMISIÓN CLANDESTINA ★ EL ACCIDENTE ES EL FORMATO ★ EN VIVO DESDE EL MARGEN ★ NO SINTONICE ESTO ★ ATENCIÓN: SEÑAL DE EMERGENCIA BAJO TIERRA ★</div></div>
+<div class="tira"><div class="tira-inner">★ SIN GUIÓN ★ SIN NOMBRE ★ SIN HORARIO ★ SIN MIEDO ★ BUENOS AIRES · MMXXVI ★ SEÑAL ILEGAL ★</div></div>
+
+<main>
+  <div class="foto">
+    <span class="cinta-adh" style="top:-12px;left:-20px;transform:rotate(-35deg)"></span>
+    <span class="cinta-adh" style="top:-12px;right:-20px;transform:rotate(35deg)"></span>
+    <span class="cinta-adh" style="bottom:-10px;left:42%;transform:rotate(4deg)"></span>
     <div class="screen" id="screen">
       <video id="video" controls playsinline muted autoplay hidden></video>
       <div class="offline" id="offline">
-        <b>FUERA DEL AIRE</b>
+        <b>fuera del aire</b>
         <span class="offline-text">VOLVEMOS PRONTO</span>
         <span class="horario-text" id="horario"></span>
       </div>
     </div>
-    <div class="tv-bar"><span style="background:#FF0080"></span><span style="background:#E8FF00"></span><span style="background:#00FFEE"></span><span style="background:#FF6200"></span><span style="background:#39FF14"></span><span style="background:#CC55FF"></span><span style="background:#FF2D55"></span><span style="background:#4D00FF"></span></div>
+    <div class="foto-pie">
+      <div class="botones"><span>▶ PLAY</span><span style="color:var(--rojo)">● REC</span></div>
+      <span id="estado">FUERA DEL AIRE</span>
+    </div>
   </div>
   <div class="ahora" id="ahora"></div>
-</section>
+</main>
 
-<section class="grilla" id="seccion-grilla" hidden>
+<section class="grilla rasgado" id="seccion-grilla" hidden>
   <div class="grilla-header" id="grilla-header">GRILLA · HOY</div>
   <div id="grilla"></div>
 </section>
 
 <section class="manifiesto">
-  <div class="manifiesto-header">MANIFIESTO</div>
-  <div class="principio"><div class="principio-key">SIN GUIÓN</div><div class="principio-val">El accidente es el formato. El error es el mensaje.</div></div>
-  <div class="principio"><div class="principio-key">SIN NOMBRE</div><div class="principio-val">La identidad más poderosa es la que no cierra.</div></div>
-  <div class="principio"><div class="principio-key">SIN HORARIO</div><div class="principio-val">La grilla existe pero puede romperse en cualquier momento.</div></div>
-  <div class="principio"><div class="principio-key">SIN MIEDO</div><div class="principio-val">Nadie va a ver lo que hacemos. O todos. Da igual.</div></div>
+  <div class="manifiesto-header">manifiesto</div>
+  <div class="principios">
+    <div class="principio rasgado"><div class="principio-key">Sin guión</div><div class="principio-val">El accidente es el formato. El error es el mensaje.</div></div>
+    <div class="principio rasgado"><div class="principio-key">Sin nombre</div><div class="principio-val">La identidad más poderosa es la que no cierra.</div></div>
+    <div class="principio rasgado"><div class="principio-key">Sin horario</div><div class="principio-val">La grilla existe pero puede romperse en cualquier momento.</div></div>
+    <div class="principio rasgado"><div class="principio-key">Sin miedo</div><div class="principio-val">Nadie va a ver lo que hacemos. O todos. Da igual.</div></div>
+  </div>
 </section>
 
 <footer>UNTOQUETV · BUENOS AIRES · MMXXVI · SEÑAL ILEGAL</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script>
 // ===== CONFIGURACIÓN =====
 // Mientras no exista el servidor propio, dejá SERVIDOR vacío: se usa el reproductor de Livepush de siempre.
@@ -161,7 +215,7 @@ async function cargarGrilla() {
     if (p.minutos) info.append(el("div", "prog-dur", `${p.minutos}MIN`));
     fila.append(info); cont.append(fila);
   });
-  $("ahora").textContent = actual >= 0 ? `AHORA: ${g.programas[actual].titulo.toUpperCase()}` : "";
+  $("ahora").textContent = actual >= 0 ? `AHORA ▸ ${g.programas[actual].titulo.toUpperCase()}` : "";
 }
 
 if (!SERVIDOR) {
@@ -178,5 +232,6 @@ if (!SERVIDOR) {
   setInterval(cargarGrilla, 60000);
 }
 </script>
+<script>document.querySelectorAll(".cinta-inner,.tira-inner").forEach(e => e.innerHTML += e.innerHTML);</script>
 </body>
 </html>
